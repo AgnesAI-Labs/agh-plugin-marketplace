@@ -1,0 +1,8 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "phase": "initializing",
+  "packageName": "agh-plugin-marketplace",
+  "canonicalId": "npm:dsh-plugin-marketplace@1.7.2",
+  "sourceDigest": "sha256:ea7fa43b0f5b971c28840d6d122a489a3ee1d5aa629db0ed21790e8fc14bdb31",
+  "candidateDigest": "sha256:4b00620fb5fb5a47e48701f50e2b824976497220054b2a17d2e97d13bb3d75d0"
+}
