@@ -1,0 +1,56 @@
+{
+  "name": "agh-plugin-marketplace",
+  "version": "1.7.2",
+  "description": "AGH 插件市场索引：基于随包快照离线检索插件仓库与技能仓库，给出详情与安装命令建议。",
+  "type": "module",
+  "exports": "./index.mjs",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "assets",
+    "data"
+  ],
+  "keywords": [
+    "agh-plugin",
+    "marketplace",
+    "registry",
+    "skills",
+    "discovery"
+  ],
+  "license": "MIT",
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": ">=22.13.0"
+  },
+  "agnes": {
+    "provides": [
+      "tool",
+      "skills"
+    ],
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "插件市场索引",
+          "summary": "离线检索随包快照里的插件仓库与技能仓库，按 Star、更新时间与关键词筛选，并给出安装命令建议。",
+          "description": "上游是一个装在 web 端的市场面板：定时索引主题仓库，在设置页以卡片展示并支持一键安装、更新与反馈。面板依赖宿主的 HTTP 路由、客户端渲染与进程内安装器，社区插件无法表达；本插件把其中可安全表达的市场检索面搬进 AGH 工具：marketplace_search / marketplace_repo / marketplace_skills / marketplace_snapshot 只读取随包附带的压缩索引快照（registry.json.gz 与 skills.json.gz），不发起网络请求、不写文件、不执行安装。安装动作由技能说明转交用户显式运行 agh package add。",
+          "locales": {
+            "en": {
+              "displayName": "Plugin marketplace index",
+              "summary": "Searches the bundled snapshot of plugin and skill repositories offline, filters by stars, recency and keywords, and suggests the install command.",
+              "description": "Upstream is a web-side marketplace panel: it periodically indexes topic repositories, renders cards in the settings page and offers one-click install, update and feedback. The panel needs host HTTP routes, client rendering and an in-process installer, which a community plugin cannot express. This plugin moves the safely expressible discovery surface into AGH tools: marketplace_search / marketplace_repo / marketplace_skills / marketplace_snapshot read only the bundled compressed index snapshots (registry.json.gz and skills.json.gz), make no network requests, write no files and run no installs. The skill explains how the user runs agh package add explicitly."
+            }
+          }
+        }
+      }
+    ]
+  }
+}
